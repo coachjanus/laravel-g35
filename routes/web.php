@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AboutController;
 use Illuminate\Support\Facades\Route;
 use Livewire\Volt\Volt;
 
@@ -8,13 +9,18 @@ Route::get('/', action: function () {
 })->name('home');
 
 Route::get('/hel', action: function () {
-    return view('hello');
+    return view('hello', ['name'=>"World and me"]);
 })->name('hello');
 
 
 Route::get('/hello', function(){
     return "<h1>Hello Laravel</h1>";
 });
+Route::get('/contact', function(){
+    return "<h1>Hello Contact</h1>";
+});
+
+Route::get('/about', [AboutController::class, 'index']);
 
 Route::view('dashboard', 'dashboard')
     ->middleware(['auth', 'verified'])

@@ -17,4 +17,8 @@ require __DIR__.'/../vendor/autoload.php';
 /** @var Application $app */
 $app = require_once __DIR__.'/../bootstrap/app.php';
 
+// dd($app);
+
+// dump($app);
+
 $app->handleRequest(Request::capture());
