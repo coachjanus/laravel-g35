@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AboutController;
+use App\Http\Controllers\Admin\BrandController;
 use Illuminate\Support\Facades\Route;
 use Livewire\Volt\Volt;
 
@@ -21,6 +22,10 @@ Route::get('/contact', function(){
 });
 
 Route::get('/about', [AboutController::class, 'index']);
+
+Route::get('/admin/brands', [BrandController::class, 'index']);
+
+Route::get('/admin/brands/create', [BrandController::class, 'create']);
 
 Route::view('dashboard', 'dashboard')
     ->middleware(['auth', 'verified'])
